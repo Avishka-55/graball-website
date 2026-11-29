@@ -1,7 +1,7 @@
 # Sync releases from the private GrabAll app repos
 #
 # What it does: every 6 hours (and whenever run by hand) it checks the latest
-# release of the Android app (Avishka-55/grab-all) and the PC app
+# release of the Android app (Avishka-55/zaptune) and the PC app
 # (Aviz-66/grab-all-pc). When a new version appears it downloads ONLY the
 # built release files (APK, zips, extension) and re-publishes them as a
 # release in THIS public repo, then updates latest.json so the website's
@@ -20,7 +20,7 @@
 #   1. GitHub Settings > Developer settings > Personal access tokens >
 #      Fine-grained tokens > Generate new token.
 #   2. Resource owner: Avishka-55. Give it a name like "graball-website-sync".
-#   3. Repository access > Only select repositories: pick Avishka-55/grab-all
+#   3. Repository access > Only select repositories: pick Avishka-55/zaptune
 #      AND Aviz-66/grab-all-pc (Avishka-55 is a collaborator there, so it shows up).
 #   4. Permissions > Repository permissions > Contents: Read-only. Nothing else.
 #   5. Copy the token and save it as the SYNC_TOKEN secret in this repo.
@@ -87,13 +87,13 @@ jobs:
           upstream = os.environ['UPSTREAM_TOKEN']
           changed = False
 
-          # ---- Android: Avishka-55/grab-all ----
-          atag = run('gh release view --repo Avishka-55/grab-all --json tagName -q .tagName',
+          # ---- Android: Avishka-55/zaptune ----
+          atag = run('gh release view --repo Avishka-55/zaptune --json tagName -q .tagName',
                      {'GH_TOKEN': upstream})
           if atag != 'v' + latest['android']['version']:
               print(f'New Android release: {atag}')
               os.makedirs('/tmp/mirror/android', exist_ok=True)
-              run(f'gh release download {atag} --repo Avishka-55/grab-all --pattern "*.apk" --dir /tmp/mirror/android',
+              run(f'gh release download {atag} --repo Avishka-55/zaptune --pattern "*.apk" --dir /tmp/mirror/android',
                   {'GH_TOKEN': upstream})
               _apks = sorted(glob.glob('/tmp/mirror/android/*.apk'))
               if not _apks:
@@ -103,11 +103,11 @@ jobs:
               os.rename(apk, f'/tmp/mirror/android/{name}')
               size = os.path.getsize(f'/tmp/mirror/android/{name}')
               sha = run(f'sha256sum /tmp/mirror/android/{name}').split()[0]
-              pub = run(f'gh release view {atag} --repo Avishka-55/grab-all --json publishedAt -q .publishedAt',
+              pub = run(f'gh release view {atag} --repo Avishka-55/zaptune --json publishedAt -q .publishedAt',
                         {'GH_TOKEN': upstream})
               run(f'gh release create android-{atag} --repo Avishka-55/graball-website '
                   f'--title "GrabAll Android {atag}" '
-                  f'--notes "GrabAll for Android {atag} (mirrored from the private Avishka-55/grab-all release). Signed APK - install by sideloading. Source code is not included." '
+                  f'--notes "ZapTune for Android {atag} (mirrored from the private Avishka-55/zaptune release). Signed APK - install by sideloading. Source code is not included." '
                   f'/tmp/mirror/android/{name}')
               latest['android'] = {
                   'version': atag.lstrip('v'), 'tag': f'android-{atag}',
