@@ -1,12 +1,12 @@
 {
   "android": {
-    "file": "GrabAll-Android-v1.6.2.apk",
-    "published_at": "2026-11-29T17:29:14Z",
-    "sha256": "f432910fbc04d4ac2126299070e0892084079a89e639e309e92c58e0ee846820",
-    "size_bytes": 41388228,
-    "tag": "android-v1.6.2",
-    "url": "https://github.com/Avishka-55/graball-website/releases/download/android-v1.6.2/GrabAll-Android-v1.6.2.apk",
-    "version": "1.6.2"
+    "file": "GrabAll-Android-v1.6.3.apk",
+    "published_at": "2026-11-30T00:49:35Z",
+    "sha256": "afd2576e50f6418713b5c3e9474718f5b1ec24898d90043d4a51d67a173a524b",
+    "size_bytes": 41403106,
+    "tag": "android-v1.6.3",
+    "url": "https://github.com/Avishka-55/graball-website/releases/download/android-v1.6.3/GrabAll-Android-v1.6.3.apk",
+    "version": "1.6.3"
   },
   "pc": {
     "downloads": {
@@ -51,5 +51,5 @@
     "tag": "pc-v2.5.5",
     "version": "2.5.5"
   },
-  "updated_at": "2026-11-29T20:18:20Z"
+  "updated_at": "2026-11-30T07:42:00Z"
 }
